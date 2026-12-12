@@ -13,10 +13,11 @@ The agent code lives in `getstarted.py`.
 
 ## 1. Install dependencies
 
-Using pip:
+Using uv:
 
 ```bash
-python -m pip install "livekit-agents[openai,silero,cartesia]~=1.8" "livekit-plugins-assemblyai>=1.8.12" python-dotenv
+uv init --bare
+uv add livekit-agents livekit-plugins-assemblyai livekit-plugins-openai livekit-plugins-silero python-dotenv
 ```
 
 Or with pip in a virtual environment:
