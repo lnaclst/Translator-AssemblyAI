@@ -16,8 +16,7 @@ The agent code lives in `getstarted.py`.
 Using [uv](https://docs.astral.sh/uv/) (recommended):
 
 ```bash
-uv init --bare
-uv add livekit-agents livekit-plugins-assemblyai livekit-plugins-openai livekit-plugins-silero python-dotenv
+python -m pip install "livekit-agents[openai,silero,cartesia]~=1.8" "livekit-plugins-assemblyai>=1.8.12" python-dotenv
 ```
 
 Or with pip in a virtual environment:
