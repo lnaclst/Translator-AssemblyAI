@@ -9,18 +9,10 @@ The agent code lives in `getstarted.py`.
 - Python 3.10 or newer
 - A [LiveKit Cloud](https://cloud.livekit.io) project (URL, API key, and API secret)
 - An [AssemblyAI](https://www.assemblyai.com) API key
-- A microphone and speakers (for `console` mode)
 
 ## 1. Install dependencies
 
-Using uv:
-
-```bash
-uv init --bare
-uv add livekit-agents livekit-plugins-assemblyai livekit-plugins-openai livekit-plugins-silero python-dotenv
-```
-
-Or with pip in a virtual environment:
+Create a virtual environment and install the packages:
 
 ```bash
 python -m venv .venv
@@ -46,32 +38,14 @@ ASSEMBLYAI_API_KEY=your-assemblyai-api-key
 | `LIVEKIT_API_SECRET` | LiveKit Cloud dashboard, Settings, Keys |
 | `ASSEMBLYAI_API_KEY` | AssemblyAI dashboard |
 
-`LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` are needed only for `dev` and `start`. `console` mode needs only `ASSEMBLYAI_API_KEY`.
-
 `getstarted.py` loads this file with `load_dotenv()`, which reads `.env` by default, so no code change is needed.
 
 Do not commit `.env` to version control. Add it to `.gitignore`.
 
-## 3. Run the agent
-
-### Console mode (talk to it in your terminal)
+## 3. Run the agent in dev mode
 
 ```bash
-uv run getstarted.py console
-```
-
-Or without uv:
-
-```bash
-python getstarted.py console
-```
-
-No LiveKit room is involved. Your microphone and speakers are used directly. Press `Ctrl+C` to quit.
-
-### Dev mode (connect to LiveKit Cloud)
-
-```bash
-uv run getstarted.py dev
+python getstarted.py dev
 ```
 
 This registers the agent as a worker with your LiveKit project. You should see a log line like:
@@ -82,19 +56,9 @@ registered worker {"agent_name": "", ...}
 
 Then join a room from a LiveKit frontend (for example the [Agents Playground](https://agents-playground.livekit.io)) connected to the same project, and the agent will join automatically.
 
-Recent versions print a deprecation notice for `dev`. The replacement is the LiveKit CLI:
+Recent versions print a deprecation notice for `python getstarted.py dev`. It still works. The replacement is the LiveKit CLI command `lk agent dev` ([setup docs](https://docs.livekit.io/reference/developer-tools/livekit-cli/#setup)).
 
-```bash
-lk agent dev
-```
-
-See the [LiveKit CLI setup docs](https://docs.livekit.io/reference/developer-tools/livekit-cli/#setup).
-
-### Production mode
-
-```bash
-uv run getstarted.py start
-```
+Press `Ctrl+C` to stop the agent.
 
 ## How the agent gets dispatched
 
@@ -120,7 +84,6 @@ Settings are constants near the top of `getstarted.py`:
 
 | Problem | Fix |
 | --- | --- |
-| `Set ASSEMBLYAI_API_KEY in .env or the environment` | The key is missing, or the file isn't being loaded. See the `load_dotenv` note above. |
+| `Set ASSEMBLYAI_API_KEY in .env.local or the environment` | The key is missing from `.env`, or the file isn't in the folder you run the command from. |
 | Worker registers but the agent never joins the room | Confirm the frontend uses the same LiveKit project, and that `AGENT_NAME` matches your dispatch (or is empty for auto-dispatch). |
-| No audio in `console` mode | Check your OS microphone and speaker permissions for the terminal app. |
-| Deprecation warning for `dev` | Harmless for now. Use `lk agent dev` or `start`. |
+| Deprecation warning for `dev` | Harmless for now. Use `lk agent dev` to avoid it. |
